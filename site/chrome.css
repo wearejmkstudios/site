@@ -1,0 +1,581 @@
+/* JMK Studios — shared site chrome
+ *
+ * Nav, full-screen menu, AI search, splash, custom cursor, back-to-top and
+ * footer. Injected by site/chrome.js and used identically on every page,
+ * including the homepage — the design bundle's own copies of these are
+ * switched off there so there is exactly one implementation to maintain.
+ */
+
+/* ======================================================================
+   Nav bar
+   ====================================================================== */
+
+.jmk-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--page-gutter);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  color: var(--white);
+  transition: background var(--duration-base) var(--ease-confident),
+    border-color var(--duration-base) var(--ease-confident),
+    transform var(--duration-base) var(--ease-confident),
+    color var(--duration-base) var(--ease-confident);
+}
+
+/* Pages whose masthead is white start with dark nav furniture. */
+.jmk-nav[data-nav="light"] {
+  color: var(--ink-900);
+}
+
+.jmk-nav.is-solid {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--color-border);
+  color: var(--ink-900);
+}
+
+/* Hidden while scrolling down, back on the way up — never while the menu is open. */
+.jmk-nav.is-hidden:not(.is-menu-open) {
+  transform: translateY(-100%);
+}
+
+/* While the menu is open the bar sits on the near-black panel, so it goes
+   back to white furniture whatever the scroll state says. */
+.jmk-nav.is-menu-open,
+.jmk-nav.is-menu-open.is-solid {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  color: var(--white);
+}
+
+.jmk-nav__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jmk-nav__logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+/* The white logotype only makes sense while the bar is transparent over a
+   dark masthead; once the bar goes solid white it would disappear. */
+.jmk-nav__logo .jmk-nav__logo--light {
+  display: none;
+}
+
+.jmk-nav.is-solid .jmk-nav__logo--light,
+.jmk-nav[data-nav="light"] .jmk-nav__logo--light {
+  display: block;
+}
+
+.jmk-nav.is-solid .jmk-nav__logo--dark,
+.jmk-nav[data-nav="light"] .jmk-nav__logo--dark {
+  display: none;
+}
+
+.jmk-nav.is-menu-open .jmk-nav__logo--dark {
+  display: block;
+}
+
+.jmk-nav.is-menu-open .jmk-nav__logo--light {
+  display: none;
+}
+
+/* Hamburger strokes swap to a cross while the menu is open. */
+.jmk-burger .jmk-burger__x,
+.jmk-burger.is-open .jmk-burger__line {
+  display: none;
+}
+
+.jmk-burger.is-open .jmk-burger__x {
+  display: inline;
+}
+
+.jmk-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jmk-iconbtn {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ======================================================================
+   Full-screen menu
+   ====================================================================== */
+
+.jmk-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 490;
+  background: var(--ink-900);
+  transform: translateY(-100%);
+  transition: transform 520ms var(--ease-confident);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px clamp(24px, 8vw, 96px) 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jmk-menu.is-open {
+  transform: translateY(0);
+}
+
+.jmk-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jmk-menu__row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.jmk-menu__link {
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 6.4vw, 68px);
+  line-height: 1.12;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 150ms var(--ease-confident);
+}
+
+.jmk-menu__link:hover,
+.jmk-menu__link[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+/* Each row slides in behind the one above it; the delay is set inline. */
+.jmk-menu__item {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 420ms var(--ease-confident), transform 420ms var(--ease-confident);
+}
+
+.jmk-menu.is-open .jmk-menu__item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- Our Work submenu --------------------------------------------------- */
+
+.jmk-menu__toggle {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  transition: color 150ms var(--ease-confident), transform 260ms var(--ease-confident);
+}
+
+.jmk-menu__toggle:hover {
+  color: var(--color-primary);
+}
+
+.jmk-menu__toggle[aria-expanded="true"] {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.jmk-submenu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 32px;
+  margin: 0;
+  padding: 0 0 0 2px;
+  list-style: none;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 420ms var(--ease-confident), opacity 260ms var(--ease-confident),
+    padding 420ms var(--ease-confident);
+}
+
+.jmk-submenu.is-open {
+  max-height: 460px;
+  opacity: 1;
+  padding-top: 14px;
+  padding-bottom: 18px;
+}
+
+.jmk-submenu__link {
+  display: inline-block;
+  padding: 7px 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: color 150ms var(--ease-confident);
+}
+
+.jmk-submenu__link:hover,
+.jmk-submenu__link[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+/* --- Menu footer -------------------------------------------------------- */
+
+.jmk-menu__meta {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.jmk-menu__meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jmk-menu__meta a:hover {
+  color: var(--color-primary);
+}
+
+/* ======================================================================
+   AI search overlay
+   ====================================================================== */
+
+.jmk-search {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-confident);
+}
+
+.jmk-search.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.jmk-search__inner {
+  width: min(720px, 90vw);
+}
+
+.jmk-search__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.jmk-search__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 2px solid var(--white);
+  padding-bottom: 12px;
+}
+
+.jmk-search__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-editorial);
+  font-size: clamp(20px, 3.4vw, 36px);
+  color: var(--white);
+}
+
+.jmk-search__submit {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-primary);
+  padding: 0;
+}
+
+.jmk-search__hint {
+  min-height: 32px;
+  margin-top: 20px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.jmk-search__close {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* ======================================================================
+   Splash
+   ====================================================================== */
+
+.jmk-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--ink-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 480ms var(--ease-confident);
+}
+
+.jmk-splash.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jmk-splash img {
+  width: clamp(160px, 22vw, 260px);
+  animation: splashLogoIn 900ms var(--ease-confident) forwards,
+    splashPulse 1600ms ease-in-out 900ms infinite;
+}
+
+/* ======================================================================
+   Custom cursor
+   ====================================================================== */
+
+.jmk-cursor__ring,
+.jmk-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.jmk-cursor__ring {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--ink-900);
+  mix-blend-mode: difference;
+  opacity: 0.9;
+  transition: scale 200ms var(--ease-confident);
+}
+
+.jmk-cursor__ring.is-big {
+  scale: 1.8;
+}
+
+.jmk-cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .jmk-cursor__ring,
+  .jmk-cursor__dot {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   Back to top
+   ====================================================================== */
+
+.jmk-totop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 480;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--ink-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(16px) scale(0.85);
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-confident), transform 300ms var(--ease-confident),
+    background-color 150ms var(--ease-confident);
+}
+
+.jmk-totop.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.jmk-totop:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ======================================================================
+   Footer
+   ====================================================================== */
+
+.jmk-footer {
+  background: var(--color-surface);
+  padding: 80px var(--page-gutter) 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.jmk-footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.jmk-footer__logo {
+  height: 38px;
+  width: auto;
+  align-self: start;
+}
+
+.jmk-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jmk-footer__label {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+.jmk-footer__value,
+.jmk-footer__col a {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-700);
+  text-decoration: none;
+}
+
+.jmk-footer__col a:hover {
+  color: var(--color-primary);
+}
+
+.jmk-footer__handle {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xs);
+  color: var(--ink-300);
+}
+
+.jmk-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.jmk-footer__nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.jmk-footer__nav a {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-500);
+  text-decoration: none;
+}
+
+.jmk-footer__nav a:hover {
+  color: var(--color-primary);
+}
+
+.jmk-footer__legal {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: var(--font-ui);
+  font-size: var(--text-2xs);
+  color: var(--ink-300);
+}
+
+.jmk-footer__legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jmk-footer__legal a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+  .jmk-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .jmk-footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .jmk-submenu {
+    grid-template-columns: 1fr;
+  }
+
+  .jmk-submenu.is-open {
+    max-height: 600px;
+  }
+
+  .jmk-totop {
+    bottom: 20px;
+    right: 20px;
+  }
+}

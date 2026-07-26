@@ -53,10 +53,8 @@ img {
 }
 
 /* --- Custom cursor -----------------------------------------------------
- * Cursor.jsx draws a dot + trailing ring, so the native pointer is hidden —
- * but only where a real pointer exists. On touch, mousemove never fires and
- * both layers would otherwise sit parked in the top-left corner, so they are
- * hidden instead (they are the only pointer-events:none children of #root).
+ * site/chrome.js draws a dot + trailing ring, so the native pointer is hidden —
+ * but only where a real pointer exists. On touch it is never built at all.
  */
 @media (hover: hover) and (pointer: fine) {
   body,
@@ -68,13 +66,7 @@ img {
   }
 }
 
-@media (hover: none), (pointer: coarse) {
-  #root > div[style*="pointer-events: none"] {
-    display: none !important;
-  }
-}
-
-/* Missing-asset placeholder (see index.html) keeps its own aspect. */
+/* Missing-asset placeholder (see site/asset-fallback.js) keeps its own aspect. */
 img[data-asset-missing] {
   object-fit: contain !important;
   background: var(--color-surface-sunken);
