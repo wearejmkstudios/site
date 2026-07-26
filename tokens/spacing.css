@@ -1,0 +1,44 @@
+/* JMK Studios — spacing, radius, border and shadow tokens
+ *
+ * 4px base scale. Radius is not a brand signature: most surfaces stay sharp,
+ * buttons use a soft 25px editorial curve, and only tags/badges go full pill.
+ * Shadow is minimal — it lifts cards over imagery, it does not carry hierarchy.
+ */
+
+:root {
+  /* --- Spacing scale (4px base) --------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+
+  /* Horizontal page gutter — every full-bleed section uses this. */
+  --page-gutter: clamp(20px, 5vw, 64px);
+
+  /* --- Radius ---------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-button: 25px; /* soft editorial corner, deliberately not a full pill */
+  --radius-pill: 999px; /* tags and badges only */
+
+  /* --- Borders ---------------------------------------------------------- */
+  --border-thin: 1px solid var(--color-border);
+  --border-strong: 2px solid var(--ink-900); /* the "confident" accent border */
+
+  /* --- Shadow ------------------------------------------------------------ */
+  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 17, 17, 0.1);
+}

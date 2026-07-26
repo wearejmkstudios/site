@@ -1,0 +1,44 @@
+/* JMK Studios — colour tokens
+ *
+ * Two brand colours carry all the energy (pink + blue) on a white field with
+ * near-black text. Colour is used flat — no gradients, no layered tints for depth.
+ * The tint steps (100) exist for small accents and badges only, never as page
+ * backgrounds; the two working surfaces are flat white and flat near-black.
+ */
+
+:root {
+  /* --- Base: neutrals ------------------------------------------------ */
+  --white: #ffffff;
+  --ink-900: #111111; /* body text, dark surfaces, "confident" borders */
+  --ink-700: #3d3d3d;
+  --ink-500: #6b6b6b;
+  --ink-300: #a3a3a3;
+  --ink-100: #e6e6e6;
+  --ink-50: #f5f4f2;
+
+  /* --- Base: brand --------------------------------------------------- */
+  --pink-100: #ffe3f1;
+  --pink-500: #ff62b1; /* Primary Pink */
+  --pink-600: #e8459a; /* one step darker — hover only */
+
+  --blue-100: #ddeefb;
+  --blue-500: #299cdf; /* Secondary Blue */
+  --blue-600: #1f80bc; /* one step darker — hover only */
+
+  /* --- Semantic ------------------------------------------------------ */
+  --color-primary: var(--pink-500);
+  --color-primary-hover: var(--pink-600);
+  --color-secondary: var(--blue-500);
+  --color-secondary-hover: var(--blue-600);
+
+  --color-surface: var(--white);
+  --color-surface-sunken: var(--ink-50);
+  --color-surface-inverse: var(--ink-900);
+
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-500);
+  --color-text-inverse: var(--white);
+
+  --color-border: var(--ink-100);
+  --color-border-strong: var(--ink-900);
+}

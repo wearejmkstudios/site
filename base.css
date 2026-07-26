@@ -1,0 +1,81 @@
+/* JMK Studios — base layer
+ *
+ * Element defaults only. Component styling lives with the components
+ * (_ds_bundle.js), so this file deliberately stays thin.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fixed nav is ~78px tall — keep anchored sections clear of it. */
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  /* The hero parallax translates type past the viewport edge on scroll. */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--ink-900);
+}
+
+::placeholder {
+  color: var(--ink-300);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 3px;
+}
+
+/* --- Custom cursor -----------------------------------------------------
+ * Cursor.jsx draws a dot + trailing ring, so the native pointer is hidden —
+ * but only where a real pointer exists. On touch, mousemove never fires and
+ * both layers would otherwise sit parked in the top-left corner, so they are
+ * hidden instead (they are the only pointer-events:none children of #root).
+ */
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body a,
+  body button,
+  body input,
+  body [data-cursor="link"] {
+    cursor: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #root > div[style*="pointer-events: none"] {
+    display: none !important;
+  }
+}
+
+/* Missing-asset placeholder (see index.html) keeps its own aspect. */
+img[data-asset-missing] {
+  object-fit: contain !important;
+  background: var(--color-surface-sunken);
+}

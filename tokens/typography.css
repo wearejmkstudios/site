@@ -1,0 +1,49 @@
+/* JMK Studios — type tokens
+ *
+ * Three fonts, one job each:
+ *   Road Rage    (--font-display)   logotype and the "Think Outside The Box" slogan device ONLY
+ *   Bodoni Moda  (--font-editorial) editorial headlines, set at dramatic scale
+ *   Inter        (--font-ui)        all body copy and UI
+ *
+ * The dramatic jump between display and body sizes is a deliberate brand
+ * signature — confident headlines without extra decoration.
+ */
+
+:root {
+  /* --- Families ------------------------------------------------------ */
+  --font-display: "Road Rage", "Brush Script MT", cursive;
+  --font-editorial: "Bodoni Moda", "Didot", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* --- Weights (Inter) ----------------------------------------------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* --- Size scale ----------------------------------------------------- */
+  --text-2xs: 11px; /* uppercase eyebrows, legal, meta */
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-4xl: 52px;
+  --text-5xl: 68px;
+  --text-6xl: 88px;
+  --text-7xl: 116px;
+
+  /* --- Line height ---------------------------------------------------- */
+  --leading-none: 1;
+  --leading-tight: 1.08; /* display + editorial headlines */
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65; /* long-form body copy */
+
+  /* --- Letter spacing -------------------------------------------------- */
+  --tracking-tight: -0.02em; /* large editorial display */
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em; /* small caps UI labels */
+  --tracking-wider: 0.14em; /* eyebrows */
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>JMK Studios — Think Outside The Box.</title>
+    <meta
+      name="description"
+      content="An independent creative, strategy and digital studio. We blend art with data — creating work that resonates, not just reaches."
+    />
+    <meta name="theme-color" content="#111111" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="JMK Studios — Think Outside The Box." />
+    <meta
+      property="og:description"
+      content="An independent creative, strategy and digital studio. We blend art with data — creating work that resonates, not just reaches."
+    />
+    <meta property="og:image" content="assets/logo-full-colour.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/favicon.png" />
+
+    <!-- Road Rage stands in for the brand's custom brush lettering (logotype and
+         slogan only); Bodoni Moda carries editorial headlines; Inter carries UI. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600&family=Road+Rage&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <noscript>
+      <p style="font-family: sans-serif; padding: 24px">
+        JMK Studios — an independent creative, strategy and digital studio.
+        This site needs JavaScript. Reach us on
+        <a href="mailto:contact@wearejmkstudios.io">contact@wearejmkstudios.io</a>
+        or +44 7784 859286.
+      </p>
+    </noscript>
+
+    <script>
+      // Placeholder for artwork that has not been added to assets/ yet. Swaps a
+      // broken <img> for a labelled grey block so a missing file reads as a gap
+      // in the content rather than a bug in the page. Remove once assets/ is complete.
+      document.addEventListener(
+        "error",
+        function (event) {
+          var img = event.target;
+          if (!img || img.tagName !== "IMG" || img.dataset.assetMissing) return;
+
+          var name = (img.getAttribute("src") || "").split("/").pop();
+          img.dataset.assetMissing = name;
+
+          var svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">' +
+            '<rect width="640" height="480" fill="#f5f4f2"/>' +
+            '<rect x="0.5" y="0.5" width="639" height="479" fill="none" stroke="#e6e6e6"/>' +
+            '<text x="320" y="248" text-anchor="middle" fill="#a3a3a3" ' +
+            'font-family="Inter, sans-serif" font-size="20">' +
+            name.replace(/[<>&]/g, "") +
+            "</text></svg>";
+
+          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        },
+        true
+      );
+    </script>
+
+    <!-- React is vendored rather than pulled from a CDN: the site is a plain
+         static bundle with no build step, and a third-party host going down
+         should not be able to blank the page. See vendor/LICENSE-react. -->
+    <script src="vendor/react-18.3.1.production.min.js"></script>
+    <script src="vendor/react-dom-18.3.1.production.min.js"></script>
+
+    <!-- Components and page sections, exported from Claude Design.
+         Regenerated on handoff — edit the design source, not this file. -->
+    <script src="_ds_bundle.js"></script>
+
+    <script>
+      // Surface component-level failures instead of rendering a blank page:
+      // each module in the bundle is wrapped in its own try/catch.
+      (function () {
+        var ns = window.JMKStudiosDesignSystem_f6070b;
+        var errors = (ns && ns.__errors) || [];
+        if (errors.length) {
+          console.error("[JMK] design bundle errors:", errors);
+        }
+      })();
+    </script>
+  </body>
+</html>

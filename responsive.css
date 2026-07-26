@@ -1,0 +1,123 @@
+/* JMK Studios — responsive layer
+ *
+ * The prototype in _ds_bundle.js is inline-styled and laid out for desktop:
+ * its grids are fixed column counts with no breakpoints. Rather than fork the
+ * generated bundle, this layer collapses those grids at narrow widths. Every
+ * rule needs !important because it is overriding an inline style — that is the
+ * only reason !important appears in this codebase.
+ *
+ * Selectors are structural (section id + child position) because the bundle
+ * emits no class names. If a section's child order changes upstream, the
+ * matching rule here needs revisiting.
+ */
+
+/* --- Tablet and below ------------------------------------------------- */
+@media (max-width: 900px) {
+  /* Story: vision copy beside portrait -> stacked */
+  #our-story > div:first-child {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    margin-bottom: 80px !important;
+  }
+
+  /* Story: mission / purpose / approach -> single column */
+  #our-story > div:last-child {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Expertise: number | name | copy -> stacked, all left-aligned */
+  #our-expertise a {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 28px 0 !important;
+  }
+
+  #our-expertise a > span:last-child {
+    justify-self: start !important;
+    text-align: left !important;
+  }
+
+  /* Work: 3-up case study grid -> 2-up */
+  #our-work > div:nth-child(2) {
+    grid-template-columns: repeat(2, 1fr) !important;
+    margin-bottom: 64px !important;
+  }
+
+  /* Awards: 4-up laurels -> 2-up */
+  #our-awards > div:last-child {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Contact: headline beside form -> stacked */
+  #contact-us > div:last-child {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+
+  /* Footer: logo + four detail columns -> two columns */
+  footer > div:first-child {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+/* --- Phone -------------------------------------------------------------- */
+@media (max-width: 700px) {
+  /* Section rhythm: 140px of vertical air is too much on a phone. */
+  #our-story,
+  #our-work,
+  #our-expertise,
+  #our-originals,
+  #contact-us {
+    padding-top: 88px !important;
+    padding-bottom: 88px !important;
+  }
+
+  #our-awards {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+  }
+
+  /* Hero: stacked slogan + strapline + CTA is taller than a phone viewport,
+     and the section clips (overflow:hidden) — let it grow instead. */
+  #home {
+    height: auto !important;
+    min-height: 100dvh !important;
+    padding-top: 112px !important;
+    padding-bottom: 96px !important;
+  }
+
+  /* Hero: "Think / Outside / The" beside "Box." -> Box. drops below */
+  #home > div:nth-child(3) {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+  }
+
+  /* Hero: strapline beside CTA -> stacked */
+  #home > div:nth-child(4) {
+    margin-top: 40px !important;
+    gap: 24px !important;
+  }
+
+  /* Work: 2-up case study grid -> single column */
+  #our-work > div:nth-child(2) {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact: first name beside last name -> stacked */
+  #contact-us form > div:first-child {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact: the pull quote sits closer to the headline. */
+  #contact-us > div:first-child p {
+    margin-bottom: 48px !important;
+  }
+
+  /* Footer: two detail columns -> one */
+  footer > div:first-child {
+    grid-template-columns: 1fr !important;
+  }
+}

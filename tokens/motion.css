@@ -1,0 +1,82 @@
+/* JMK Studios — motion tokens and the site's shared keyframes
+ *
+ * Confident and quick, never bouncy. Entrances fade/slide into place; nothing
+ * scale-bounces and nothing loops decoratively except the two ambient hero
+ * blooms, which are slow enough to read as light rather than animation.
+ */
+
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  /* Fast out, gentle settle. */
+  --ease-confident: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ambient colour blooms behind the hero slogan. */
+@keyframes heroDrift1 {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -40px 30px;
+  }
+}
+
+@keyframes heroDrift2 {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 34px -26px;
+  }
+}
+
+/* Scroll cue at the foot of the hero. */
+@keyframes heroArrowBounce {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.6;
+  }
+  50% {
+    translate: 0 8px;
+    opacity: 1;
+  }
+}
+
+/* Splash screen: logo settles in, then breathes until the site is ready. */
+@keyframes splashLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
